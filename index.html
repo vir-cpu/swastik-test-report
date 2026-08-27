@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swastik · Ch 4 Expressions — Visual Guidance Report</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--good:#15803d;--goodbg:#ecfdf5;--mid:#b45309;--midbg:#fffbeb;--bad:#b91c1c;--badbg:#fef2f2;--line:#dbe3ee;--soft:#f8fafc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#edf1f7;line-height:1.55}
+.wrap{max-width:1020px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(30,58,138,.25)}
+.hero h1{margin:0 0 4px;font-size:24px}.hero p{margin:4px 0;color:#dbeafe}
+.score{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.scorebig{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 18px;font-size:28px;font-weight:800}
+.scorebig small{display:block;font-size:11.5px;font-weight:600;color:#bfdbfe}
+.btn{cursor:pointer;border:0;border-radius:10px;padding:9px 16px;font-weight:700;font-size:14px;background:#fff;color:#1e3a8a;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.mini{padding:5px 10px;font-size:12.5px;border-radius:8px}.btn.printb{background:#fbbf24;color:#78350f}
+.panel{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.panel h2{margin:0 0 10px;font-size:17px}
+.leak{display:flex;height:22px;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.leak .keep{background:#16a34a;width:33%}.leak .lost{background:#dc2626;flex:1}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
+.secbar{display:grid;grid-template-columns:150px 1fr 80px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px}
+.bar{background:#e6ebf3;border-radius:99px;height:16px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip-f{cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.chip-f.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:10px}
+.toc a{display:block;text-align:center;padding:6px 0;border-radius:9px;font-size:12.5px;font-weight:700;text-decoration:none;color:#fff}
+.t-ok{background:#16a34a}.t-half{background:#d97706}.t-no{background:#dc2626}
+.pattern{display:flex;gap:12px;flex-wrap:wrap}
+.pat{flex:1 1 220px;background:var(--midbg);border:1px solid #fde68a;border-radius:12px;padding:10px 12px;font-size:13px}
+.pat b{display:block;color:var(--mid);margin-bottom:2px}.pat a{color:#92400e;font-weight:700;text-decoration:none;margin-right:6px}
+.secdiv{margin:26px 0 8px;font-size:15px;color:#1e3a8a;border-bottom:2px solid #c7d2fe;padding-bottom:4px}
+.card{background:#fff;border-radius:16px;margin:14px 0;box-shadow:0 2px 10px rgba(15,23,42,.06);border-left:8px solid var(--line);overflow:hidden}
+.card.s-ok{border-left-color:#16a34a}.card.s-half{border-left-color:#d97706}.card.s-no{border-left-color:#dc2626}
+.chead{display:flex;align-items:center;gap:10px;padding:12px 16px;flex-wrap:wrap}
+.qnum{background:#1e293b;color:#fff;font-weight:800;border-radius:10px;padding:4px 10px;font-size:14px}
+.qtitle{font-weight:700;flex:1}
+.pill{font-weight:800;font-size:13px;border-radius:99px;padding:4px 12px}
+.p-ok{background:var(--goodbg);color:var(--good)}.p-half{background:var(--midbg);color:var(--mid)}.p-no{background:var(--badbg);color:var(--bad)}
+.cbody{padding:0 16px 14px}
+.asked{background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px;margin:0 0 10px}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.box{border-radius:12px;padding:10px 12px;font-size:13.5px}
+.box h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.b-wrote{background:#f1f5f9;border:1px solid var(--line)}
+.b-slip{background:var(--badbg);border:1px solid #fecaca}.b-slip h4{color:var(--bad)}
+.b-right{background:var(--goodbg);border:1px solid #bbf7d0}.b-right h4{color:var(--good)}
+.toggle{margin-top:10px}
+.collapsible{display:none;padding:12px 16px 16px;border-top:1px dashed var(--line)}
+.collapsible.open{display:block}
+.seed{margin:0 0 10px;font-size:14px}
+.visual{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
+.vlabel{font-weight:700;font-size:13px;margin:8px 0 4px}
+.hint{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.res{color:var(--good);font-weight:800}.ok{color:var(--good);font-weight:700}
+.warn{background:var(--badbg);border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:8px 12px;font-size:13px;margin:10px 0 0}
+.try{margin-top:10px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:8px 12px;font-size:13px}
+.try .ans{display:none;font-weight:800;color:#3730a3}.try .ans.show{display:inline}
+.stm{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.stx{font-size:19px;font-weight:700}.stx mark{background:#fde68a;border-radius:4px;padding:0 3px}
+.stn{color:var(--mut);font-size:13px;margin-top:4px}
+.stnav{display:flex;align-items:center;gap:10px;margin-top:10px}
+.dot{font-size:12px;color:var(--mut);font-weight:700}
+.chip{display:inline-block;border-radius:8px;padding:3px 9px;font-weight:700;font-size:14px;margin:2px}
+.c-blue{background:#dbeafe;color:#1d4ed8}.c-green{background:#dcfce7;color:#15803d}.c-orange{background:#ffedd5;color:#c2410c}
+.grp{border:2px solid #94a3b8;border-radius:10px;padding:4px 10px;font-weight:700;display:inline-block}
+.grp.flipped{border-color:#dc2626;background:var(--badbg);animation:pop .4s}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.flipbtns{margin:10px 0}
+.fig{width:100%;max-width:560px;display:block;margin:4px auto}
+.axis{stroke:#334155;stroke-width:2}.tick{stroke:#94a3b8;stroke-width:1}
+.atx{font-size:13px;fill:#334155;font-weight:600}.tiny{font-size:10px;fill:#64748b}.small{font-size:11.5px}
+.arc{fill:none;stroke-width:2.5}.arc.ok{stroke:#16a34a}.okh{fill:#16a34a}.badh{fill:#dc2626}
+.abig{fill:#bfdbfe;stroke:#3b82f6}.astrip{fill:#fecaca;stroke:#ef4444;stroke-dasharray:5 4}
+.track{stroke:#64748b;stroke-width:3}.head{fill:#64748b}
+.leg.lit .track{stroke:#16a34a;stroke-width:5}.leg.lit .head{fill:#16a34a}.leg.lit text{fill:#15803d;font-weight:800}
+.stk{stroke:#d97706;stroke-width:7;stroke-linecap:round}.stk.v{stroke:#b45309}
+.station{fill:#1d4ed8}
+.pipes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.pipe{border-radius:99px;padding:10px 22px;color:#fff;font-size:15px}.p1{background:#0ea5e9}.p2{background:#8b5cf6}
+.wrongbox{background:var(--badbg);border:1px dashed #fca5a5;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:13px}
+.stacks{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.stack{border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;border:2px solid;transition:.4s}
+.s50{background:#dcfce7;border-color:#16a34a}.s10{background:#dbeafe;border-color:#2563eb}.s2{background:#ffedd5;border-color:#ea580c}
+.stack.gone{opacity:.25;text-decoration:line-through}
+.midexpr{font-size:15px;font-weight:700;margin:6px 0}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duelbox{border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.duelbox.hot{border-color:#f59e0b;background:var(--midbg)}
+.duelbox ol{margin:6px 0 0;padding-left:20px}
+.duelbox mark{background:#fde68a;border-radius:4px;padding:0 3px}
+.calgrid{display:grid;grid-template-columns:repeat(3,86px);gap:6px;margin:8px 0}
+.calcell{height:52px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.calcell.unknown{background:#f1f5f9;color:#94a3b8}
+.calcell.wcell{background:#1d4ed8;color:#fff;cursor:default;border-color:#1d4ed8}
+.calnote{font-size:12.5px;color:var(--mut);font-weight:700}
+.hide{display:none}.varybox{font-size:16px;font-weight:700}
+.copybar{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:12.5px;font-weight:700}
+.copywarm{background:#fde68a;border-radius:8px;padding:8px 12px}.copypg{background:#bfdbfe;border-radius:8px;padding:8px 10px}
+footer.sign{background:#fff;border-radius:16px;padding:18px;margin:14px 0;display:flex;gap:40px;flex-wrap:wrap;font-size:14px}
+footer.sign .sig{flex:1;min-width:200px;border-top:2px solid var(--ink);padding-top:6px;font-weight:700}
+.notekind{background:var(--goodbg);border:1px solid #bbf7d0;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-top:10px}
+.printsteps{font-size:12.5px;margin:6px 0 0 18px}
+.printhdr{display:none}
+@media print{
+ body{background:#fff}.wrap{max-width:100%;padding:0}.noprint{display:none!important}
+ .hero{box-shadow:none;border-radius:0}
+ .panel,.card{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid}
+ .collapsible{display:block!important}
+ .try .ans{display:inline!important}
+ .printhdr{display:block;text-align:center;font-weight:800;border-bottom:2px solid #1e293b;padding-bottom:6px;margin-bottom:8px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+ <h1>Swastik · Mathematics Guidance Report</h1>
+ <p>Class 7 · Chapter 4 — <i>Expressions Using Letter-Numbers</i> (NCERT Ganita Prakash, Part 1)</p>
+ <p>A truthful, visual walk through all 25 questions — every mistake shown kindly, every idea rebuilt.</p>
+ <div class="score">
+  <div class="scorebig">16.5 / 50<small>33% · honestly counted</small></div>
+  <div class="scorebig" style="font-size:16px">7 correct · 8 partial · 10 to rebuild<small>real numbers, nothing softened</small></div>
+  <button class="btn printb noprint" onclick="window.print()">🖨 Print / Save as PDF (full report)</button>
+ </div>
+</header>
+
+<div class="printhdr">Visual Guidance Report — Swastik · Class 7 · Ch 4 Expressions · 16.5 / 50 (33%)</div>
+
+<div class="panel noprint">
+ <h2>How to use this page</h2>
+ <p style="font-size:13.5px;margin:4px 0">Click any <b>Q</b> button to jump to a question. On red and amber cards, open <b>🧠 Build the foundation</b> and play with the interactive explanations (press buttons, flip signs, count matchsticks, reveal the calendar). When you are ready, press <b>Print</b> — everything expands automatically. Tip: enable <i>“Background graphics”</i> in the print dialog so the colours survive.</p>
+</div>
+
+<div class="panel">
+ <h2>Where the 50 marks went</h2>
+ <div class="leak"><div class="keep"></div><div class="lost"></div></div>
+ <div class="legend"><span>🟩 Kept: 16.5 (33%)</span><span>🟥 Leaked: 33.5 — every mark traceable to four fixable habits below. Nothing here is about ability.</span></div>
+ <div style="margin-top:12px">
+  <div class="secbar"><span>Section A · MCQ (1–6)</span><div class="bar"><i style="width:83%;background:#16a34a"></i></div><b>5 / 6</b></div>
+  <div class="secbar"><span>Section B · Fill blanks (7–10)</span><div class="bar"><i style="width:50%;background:#d97706"></i></div><b>2 / 4</b></div>
+  <div class="secbar"><span>Section C · Short (11–16)</span><div class="bar"><i style="width:33%;background:#dc2626"></i></div><b>4 / 12</b></div>
+  <div class="secbar"><span>Section D · Application (17–22)</span><div class="bar"><i style="width:31%;background:#dc2626"></i></div><b>5.5 / 18</b></div>
+  <div class="secbar"><span>Section E · Case-based (23–25)</span><div class="bar"><i style="width:0%"></i></div><b>0 / 10</b></div>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>The four leaks (click a Q to jump)</h2>
+ <div class="pattern">
+  <div class="pat"><b>1 · Brackets & the travelling minus — ~10 marks</b><a href="#q6">Q6</a><a href="#q12">Q12</a><a href="#q14">Q14</a><a href="#q18">Q18</a><a href="#q25">Q25</a>The 5 must touch everything inside; a minus flips every sign after it.</div>
+  <div class="pat"><b>2 · “Less than” word order — 2 marks</b><a href="#q9">Q9</a><a href="#q15">Q15</a>“A less than B” always means B − A. Test with a number.</div>
+  <div class="pat"><b>3 · Patterns must end in expressions — 8 marks</b><a href="#q16">Q16</a><a href="#q21">Q21</a><a href="#q24">Q24</a>Drawing is step one; the rule (3w + 1, w − 7, 4t + 9) is the answer.</div>
+  <div class="pat"><b>4 · Finish the job — ~13.5 marks</b><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q13">Q13</a><a href="#q17">Q17</a><a href="#q19">Q19</a><a href="#q20">Q20</a><a href="#q22">Q22</a><a href="#q23">Q23</a>Substitute with brackets · write units · give the reason sentence · label the question number.</div>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>What is already strong (build on this)</h2>
+ <p style="font-size:13.5px;margin:4px 0">5/6 MCQs correct · coefficient <b>−3</b> read with its sign (Q8) · <b>12 − a = 17</b> answered right (Q13) · shop arithmetic <b>₹78</b> and <b>₹22</b> perfect (Q17) · an original proof that <b>3d = 18 ≠ 36</b> (Q19a) · the correct instinct that <b>8x + 3y</b> cannot collapse (Q20b). The engine works — habits are all we repair.</p>
+</div>
+
+<div class="panel noprint">
+ <h2>Filter & jump</h2>
+ <div class="chips">
+  <button class="chip-f on" data-f="all">All 25</button>
+  <button class="chip-f" data-f="ok">✔ Correct (7)</button>
+  <button class="chip-f" data-f="half">◐ Partial (8)</button>
+  <button class="chip-f" data-f="no">✘ Needs work (10)</button>
+  <button class="chip-f" data-f="A">Sec A</button><button class="chip-f" data-f="B">Sec B</button>
+  <button class="chip-f" data-f="C">Sec C</button><button class="chip-f" data-f="D">Sec D</button><button class="chip-f" data-f="E">Sec E</button>
+ </div>
+ <div class="toc" id="toc"></div>
+</div>
+
+<main id="qlist"></main>
+
+<footer class="sign">
+ <div class="sig">Teacher's signature</div>
+ <div class="sig">Parent's signature</div>
+ <div class="sig">Swastik's signature (I have read all 25)</div>
+</footer>
+
+<div class="panel">
+ <p class="notekind"><b>A note before we close:</b> this report shows the whole truth because Swastik's foundation deserves the truth — concept recognition is already strong; what we rebuild next are habits, and habits respond fast. Marks follow the teacher's official checking, including half-marks wherever the right idea was visible (Q11, Q12, Q13, Q14, Q15, Q17, Q19, Q20). No marks were cut for handwriting — but rushed digits and one mislabelled question (Q22 written under “Q21”) made good work hard to credit; ten calm minutes of careful writing a day converts directly into marks. <b>Next-test target: 28–32</b>, by closing Leaks 1 and 2 first.</p>
+</div>
+
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+
+/* ---------- generic step machine ---------- */
+function steps(el,states){
+ el._states=states;
+ el.innerHTML='<div class="stx"></div><div class="stn"></div><div class="stnav noprint"><button class="btn mini pv">◀ Back</button><span class="dot"></span><button class="btn mini nx">Next ▶</button></div>';
+ let i=0;const x=$('.stx',el),n=$('.stn',el),d=$('.dot',el),pv=$('.pv',el),nx=$('.nx',el);
+ const draw=()=>{x.innerHTML=states[i].x;n.innerHTML=states[i].n;d.textContent='Step '+(i+1)+' of '+states.length;pv.disabled=i===0;nx.disabled=i===states.length-1;};
+ pv.onclick=()=>{if(i>0){i--;draw();}};nx.onclick=()=>{if(i<states.length-1){i++;draw();}};draw();
+}
+
+/* ---------- visual builders ---------- */
+const VIS={};
+VIS.vary=h=>{h.innerHTML='<div class="varybox">Let n = <button class="btn mini nv">2</button> <button class="btn mini nv">5</button> <button class="btn mini nv">10</button> &nbsp;→&nbsp; 4n = <span class="res" id="vv" style="font-size:20px">8</span></div><p class="hint">Same expression, different lives — that is why n is a “letter-number”: a value that can vary. Swastik already knows this.</p>';
+ $$('.nv',h).forEach(b=>b.onclick=()=>{$('#vv',h).textContent=4*(+b.textContent);});};
+VIS.hidemul=h=>{h.innerHTML='<div class="pipes"><span class="chip c-blue">7</span><span style="font-size:18px">×</span><span class="chip c-green">m</span><span>written as</span><span class="grp">7m</span></div><p class="hint">In algebra the × hides inside the hug: 7m, 12n, 5p — all are multiplications. You read the silent language correctly.</p>';};
+VIS.bod3=h=>{steps(h,[{x:'23 − <mark>10 × 2</mark>',n:'Multiplication first: 10 × 2 = 20.'},{x:'23 − 20 = <mark>3</mark> ✔',n:'Then subtract. Clean and correct — as you did.'}]);};
+VIS.copy=h=>{h.innerHTML='<div class="copybar"><span class="copywarm">warm-up · 12 s · once</span>'+'<span class="copypg">5 s</span>'.repeat(4)+'<span class="copypg">…</span><b>&nbsp;→ 12 + 5 × p ✔</b></div><p class="hint">One-time part stands alone; the repeating part holds hands with p. That structural instinct was spot-on.</p>';};
+VIS.like=h=>{h.innerHTML='<p class="vlabel">Like terms = same letter family.</p><div><span class="chip c-green">7x</span><span class="chip c-green">−2x</span> <b class="ok">✔ same family (x)</b></div><div style="margin-top:4px"><span class="chip c-orange">4a</span><span class="chip c-orange">4b</span> ✘ &nbsp;·&nbsp; <span class="chip c-orange">3xy</span><span class="chip c-orange">3x</span> ✘ &nbsp;·&nbsp; <span class="chip c-orange">5</span><span class="chip c-orange">5m</span> ✘</div><p class="hint">Signs never break the family bond — only the letter decides.</p>';};
+VIS.area=h=>{h.innerHTML='<svg viewBox="0 0 380 150" class="fig"><rect class="abig" x="30" y="22" width="230" height="96" rx="8"/><rect class="astrip" x="262" y="22" width="58" height="96" rx="8"/><text class="atx" x="96" y="76">5 × n = 5n</text><text class="atx small" x="268" y="76">5 × 2</text><text class="atx small" x="96" y="14">height 5 — the number outside the bracket</text><text class="atx small" x="80" y="138">width: the whole bracket (n − 2)</text><text class="tiny" x="278" y="138">strip removed</text></svg><div id="st"></div>';
+ steps($('#st',h),[{x:'5(n − 2)',n:'One box, 5 tall and (n − 2) wide. The 5 touches EVERYTHING inside the bracket.'},{x:'5 × n = <mark>5n</mark>',n:'First, the big blue area.'},{x:'5 × 2 = <mark>10</mark>, taken away',n:'The red strip is not ours — remove it.'},{x:'5(n − 2) = <mark>5n − 10</mark> ✔ (option b)',n:'On the day, the 5 shook hands with n and forgot the 2 — that was option (a).'}]);};
+VIS.hex=h=>{h.innerHTML='<svg viewBox="0 0 200 118" class="fig" style="max-width:230px"><polygon points="102,58 81,94 39,94 18,58 39,22 81,22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text class="atx small" x="96" y="82">s</text><text class="atx small" x="58" y="112">6 equal sides → 6 × s ✔</text></svg>';};
+VIS.coef=h=>{h.innerHTML='<div><span class="chip c-blue">8p</span><span class="chip c-green" style="box-shadow:0 0 0 3px #16a34a">−3q</span><span class="chip c-orange">+7</span></div><p class="hint">The coefficient of q is the number attached to it — <b>including its sign</b>: −3. Swastik got this right, sign and all. Excellent eye.</p>';};
+function lessLine(h,o){const X=v=>28+v*12,Y=86;
+ const arc=(a,b)=>{const x1=X(a),x2=X(b),mx=(x1+x2)/2;return '<path class="arc ok" d="M '+x1+' '+(Y-12)+' Q '+mx+' '+(Y-58)+' '+x2+' '+(Y-12)+'"/><polygon class="okh" points="'+(x2-5)+','+(Y-20)+' '+(x2+5)+','+(Y-20)+' '+x2+','+(Y-10)+'"/><text class="atx small" x="'+(mx-26)+'" y="'+(Y-64)+'" fill="#15803d">'+o.lab+'</text>';};
+ let t='';for(let v=0;v<=24;v+=2){t+='<line class="tick" x1="'+X(v)+'" y1="'+(Y-5)+'" x2="'+X(v)+'" y2="'+(Y+5)+'"/><text class="tiny" x="'+(X(v)-4)+'" y="'+(Y+20)+'">'+v+'</text>';}
+ h.innerHTML='<svg viewBox="0 0 340 120" class="fig">'+arc(o.from,o.land)+'<line class="axis" x1="'+X(0)+'" y1="'+Y+'" x2="'+X(24)+'" y2="'+Y+'"/>'+t+'<circle cx="'+X(o.from)+'" cy="'+Y+'" r="5" fill="#1d4ed8"/><text class="atx small" x="'+(X(o.from)-16)+'" y="'+(Y+34)+'">'+o.pt+'</text></svg><p class="midexpr">'+o.expr+'</p><div class="wrongbox">'+o.wrong+'</div>';}
+VIS.less9=h=>lessLine(h,{from:20,land:7,lab:'back 13',pt:'k = 20',expr:'“13 less than 2k”: begin at 2k, step back 13. With k = 20: 20 − 13 = 7 ✔',wrong:'The written 13 − 2k at k = 20 gives 13 − 40 = −27 ✘ — the order reversed the meaning.'});
+VIS.swap=h=>lessLine(h,{from:12,land:3,lab:'back 9',pt:'m = 12',expr:'“9 less than m” = m − 9. With m = 12: 12 − 9 = 3 ✔',wrong:'9 − m at m = 12 gives 9 − 12 = −3 ✘ — below zero, impossible for this story.'});
+VIS.pipes=h=>{h.innerHTML='<div class="pipes"><span class="pipe p1">20 m</span><b style="font-size:22px">+</b><span class="pipe p2">k m</span><b style="font-size:22px">=</b><span class="grp">(20 + k) m ✔</span></div><div class="wrongbox">“20 km” would mean 20 <b>×</b> k — a pipe twenty times as long as k! Joining is <b>+</b>; repeating is <b>×</b>. They are different verbs.</div>';};
+VIS.sub=h=>{steps(h,[{x:'35c + 60j',n:'The price rule — correct, and it earned the half mark.'},{x:'35(<mark>6</mark>) + 60(<mark>5</mark>)',n:'Feed the numbers in, with brackets: c = 6 coconuts, j = 5 kg jaggery.'},{x:'210 + 300',n:'Each side multiplies out.'},{x:'<b>₹510</b>',n:'Finish with the unit: Ketaki pays ₹510. This final step was the missing half of the question.'}]);};
+VIS.bodmas=h=>{h.innerHTML='<div class="wrongbox">Test-day path: the bracket was opened first (6 × 9 = 54), the numbers drifted, and the line ended at 8. One early move bent the whole journey.</div><div id="st"></div>';
+ steps($('#st',h),[{x:'50 − 6 × <mark>(9 − 4)</mark> + 8',n:'B — Brackets first, always: 9 − 4 = 5.'},{x:'50 − 6 × <mark>5</mark> + 8',n:'M — Multiplication next: 6 × 5 = 30.'},{x:'<mark>50 − 30</mark> + 8',n:'Now left to right: 50 − 30 = 20.'},{x:'20 + 8 = <mark>28</mark> ✔',n:'A clean landing.'}]);};
+VIS.debt=h=>{h.innerHTML='<div class="pipes"><span class="grp">12</span><span style="font-size:22px">−</span><span class="grp flipped" style="border-color:#16a34a;background:#ecfdf5">(−5)</span><span style="font-size:22px">=</span><span class="grp">12 + 5</span><span style="font-size:22px">=</span><b class="res" style="font-size:20px">17</b></div><p class="hint">Taking a debt of ₹5 AWAY from ₹12 leaves you richer: 12 + 5 = 17. The answer was already correct — only the bracketed substitution 12 − (−5) was missing as evidence.</p>';};
+VIS.family=h=>{h.innerHTML='<div><span class="chip c-blue">5p</span><span class="chip c-green">−3q</span><span class="chip c-orange">+8</span><span class="chip c-blue">−2p</span><span class="chip c-green">+7q</span><span class="chip c-orange">−11</span></div><div class="flipbtns noprint"><button class="btn" id="fam">Group the families →</button></div><div class="hide" id="famout"><p>p: 5p − 2p = <b>3p</b> &nbsp;·&nbsp; q: −3q <b class="ok">+ 7q</b> = <b>+4q</b> &nbsp;·&nbsp; numbers: 8 − 11 = <b>−3</b></p><p class="res" style="font-size:18px">3p + 4q − 3</p><p class="hint">Every term wears its sign like a name tag — 7q arrives carrying its own +. On test day that + was lost and the whole q-family vanished from the answer.</p></div>';
+ $('#fam',h).onclick=()=>{$('#famout',h).classList.remove('hide');$('#fam',h).disabled=true;};};
+VIS.sticks=h=>{h.innerHTML='<div class="flipbtns noprint"><button class="btn mini" id="sm">−</button><button class="btn mini" id="sp">＋</button><button class="btn mini" id="s12">Jump to 12 squares</button> <span class="dot" id="sinfo"></span></div><svg id="ss" class="fig" viewBox="0 0 400 100"></svg><p class="midexpr" id="sex"></p><p class="hint">Count: 4, 7, 10, 13 … each new square adds 3. For w squares the rule is <b>3w + 1</b>. Twelve squares: 3 × 12 + 1 = <b>37</b> — the expression was the answer, not the drawing.</p>';
+ let w=1;const svg=$('#ss',h);
+ const draw=()=>{const u=40,x0=16,y0=22,H=56;let s='';for(let i=0;i<=w;i++)s+='<line class="stk v" x1="'+(x0+i*u)+'" y1="'+y0+'" x2="'+(x0+i*u)+'" y2="'+(y0+H)+'"/>';for(let i=0;i<w;i++)s+='<line class="stk" x1="'+(x0+i*u)+'" y1="'+y0+'" x2="'+(x0+(i+1)*u)+'" y2="'+y0+'"/><line class="stk" x1="'+(x0+i*u)+'" y1="'+(y0+H)+'" x2="'+(x0+(i+1)*u)+'" y2="'+(y0+H)+'"/>';svg.setAttribute('viewBox','0 0 '+(2*x0+w*u)+' '+(2*y0+H));svg.innerHTML=s;$('#sinfo',h).textContent='w = '+w+' squares';$('#sex',h).innerHTML='3 × '+w+' + 1 = <b>'+ (3*w+1) +'</b> matchsticks';};
+ $('#sm',h).onclick=()=>{if(w>1){w--;draw();}};$('#sp',h).onclick=()=>{if(w<12){w++;draw();}};$('#s12',h).onclick=()=>{w=12;draw();};draw();};
+VIS.price=h=>{steps(h,[{x:'Total = <mark>₹(12n + 5p)</mark>',n:'(a) Say it in letter-language FIRST — the missing half mark lived exactly here.'},{x:'12(4) + 5(6)',n:'Then feed in n = 4, p = 6.'},{x:'48 + 30 = <b>₹78</b> ✔',n:'(b) — done perfectly on the day.'},{x:'100 − 78 = <b>₹22</b> ✔',n:'(c) — also right. Gold style: write 100 − (12n + 5p) first, numbers after.'}]);};
+VIS.flip=h=>{h.innerHTML='<p class="vlabel">Part (b) &nbsp; (8m − 5n + 4) − (3m − 2n + 9)</p><div class="pipes"><span class="grp">(8m − 5n + 4)</span><span style="font-size:24px;color:#b91c1c;font-weight:900">−</span><span class="grp" id="g2">(3m − 2n + 9)</span></div><div class="flipbtns noprint"><button class="btn" id="fb">Apply the minus → FLIP every sign inside</button></div><div class="hide" id="fa"><p>Second bracket becomes: <span class="grp flipped">(−3m + 2n − 9)</span></p><p>Now simply join families: (8m − 3m) + (−5n + 2n) + (4 − 9) = <b class="res">5m − 3n − 5</b></p></div><p class="vlabel">Part (a) &nbsp; (5x − 3y + 8) + (2x + 7y − 15)</p><p>A <b>plus</b> before a bracket flips nothing: (5x + 2x) + (−3y + 7y) + (8 − 15) = <b class="res">7x + 4y − 7</b></p>';
+ $('#fb',h).onclick=()=>{$('#g2',h).textContent='(−3m + 2n − 9)';$('#g2',h).classList.add('flipped');$('#fa',h).classList.remove('hide');$('#fb',h).disabled=true;};};
+VIS.apples=h=>{h.innerHTML='<div><span class="chip c-blue">a</span><span class="chip c-blue">a</span><span class="chip c-blue">a</span> <b>+</b> <span class="chip c-green">b</span><span class="chip c-green">b</span> <b>= ?</b></div><p class="hint">3 of one fruit + 2 of another can never become “5 of anything”. Unlike terms stay themselves: <b>3a + 2b stays 3a + 2b.</b></p><div class="try"><b>Sentence power — this is what examiners pay for:</b><br>• “3a + 2b stays 3a + 2b because a and b are unlike terms.”<br>• “7x + 2x = 9x because both are x-terms.”</div>';};
+VIS.story=h=>{h.innerHTML='<div class="duel"><div class="duelbox">1 notebook = ₹8 → x notebooks = <b>8x</b></div><div class="duelbox">1 pen = ₹3 → y pens = <b>3y</b></div></div><p class="midexpr">A story it could tell: “x notebooks and y pens cost 8x + 3y rupees.”</p><div class="flipbtns noprint"><button class="btn" id="ts">Test with x = 1, y = 2</button></div><div class="hide" id="to"><p>8x + 3y = 8 + 6 = <b>14</b> &nbsp;·&nbsp; 11xy = 22 &nbsp;·&nbsp; 11(x + y) = 33</p><p class="ok">All different — exactly Swastik’s instinct in part (b). Fully credited.</p></div>';
+ $('#ts',h).onclick=()=>{$('#to',h).classList.remove('hide');$('#ts',h).disabled=true;};};
+VIS.cal=h=>{const cells=[['w − 8'],['w − 7'],['w − 6'],['w − 1'],null,['w + 1']];
+ h.innerHTML='<div class="calnote">→ moving right adds 1 &nbsp;·&nbsp; ↓ moving down adds 7 (one week)</div><div class="calgrid">'+cells.map(c=>c?'<button class="calcell unknown"><span class="q">?</span><span class="a hide">'+c[0]+'</span></button>':'<div class="calcell wcell">w</div>').join('')+'</div><button class="btn mini noprint" id="cr">Reveal all</button><p class="hint">Then rebuild it on paper from memory: start at w, walk right and down, step backwards for earlier cells.</p>';
+ $$('.calcell.unknown',h).forEach(b=>b.onclick=()=>{b.classList.remove('unknown');$('.q',b).classList.add('hide');$('.a',b).classList.remove('hide');});
+ $('#cr',h).onclick=()=>$$('.calcell.unknown',h).forEach(b=>b.onclick());};
+VIS.money=h=>{h.innerHTML='<div class="stacks"><div class="stack s50">x notes<br>₹50</div><div class="stack s10" id="ten">y notes<br>₹10</div><div class="stack s2">z coins<br>₹2</div></div><p class="midexpr">(a) Total = <b>50x + 10y + 2z</b> rupees — expression first, always.</p><p class="hint">(b) x=3, y=4, z=5 → 150 + 40 + 10 = <b>₹200</b> ✔</p><div class="flipbtns noprint"><button class="btn" id="sp">She spends ALL the ₹10 notes →</button></div><p class="midexpr hide" id="ac">(c) The whole 10y term leaves with them: money left = <b>50x + 2z</b> — an <i>expression</i>, not a number.</p><p class="warn">⚠ Notebook note: this answer was written under the heading “Q21” — one number off. Checkers mark what the label says; always copy question numbers carefully.</p>';
+ $('#sp',h).onclick=()=>{$('#ten',h).classList.add('gone');$('#ac',h).classList.remove('hide');$('#sp',h).disabled=true;};};
+VIS.juice=h=>{steps(h,[
+ {x:'(a) 20s + 15ℓ',n:'Each juice keeps its own price × its own glasses. Prices never merge.'},
+ {x:'(b) 20s + 15ℓ − 40',n:'Rent ₹40 leaves the day’s earnings once.'},
+ {x:'(c) 20(12) + 15(8) − 40 = 240 + 120 − 40 = <mark>₹320</mark>',n:'Test day stopped at 360 — the − 40 step was skipped.'},
+ {x:'(d) try s = 1, ℓ = 0',n:'Truth: 20(1) + 15(0) = ₹20. Student’s formula: 20 + 15(1 + 0) = ₹35. Different → the formula is wrong.'}]);};
+VIS.train=h=>{h.innerHTML='<svg viewBox="0 0 660 140" class="fig">'
+ +[0,1,2,3].map(i=>'<g class="leg"><line class="track" x1="'+(58+i*140)+'" y1="78" x2="'+(182+i*140)+'" y2="78"/><polygon class="head" points="'+(176+i*140)+',72 '+(188+i*140)+',78 '+(176+i*140)+',84"/><text class="atx small" x="'+(114+i*140)+'" y="66">t</text></g>').join('')
+ +[1,2,3].map(i=>'<g><rect x="'+(167+(i-1)*140)+'" y="18" width="46" height="20" rx="6" fill="#fde68a"/><text class="tiny" x="'+(173+(i-1)*140)+'" y="32">3 min</text></g>').join('')
+ +[0,1,2,3,4].map(i=>'<circle class="station" cx="'+(50+i*140)+'" cy="78" r="8"/>').join('')
+ +['Alipur','Stop 1','Stop 2','Stop 3','Belapur'].map((s,i)=>'<text class="tiny" x="'+(28+i*140)+'" y="104">'+s+'</text>').join('')
+ +'</svg><div class="flipbtns noprint"><button class="btn" id="ct">Count the running legs ▶</button> <span class="dot" id="cx"></span></div><div class="hide" id="tf"><p class="midexpr">4 legs × t &nbsp;+&nbsp; 3 halts × 3 min = <b>4t + 9</b> &nbsp;→&nbsp; t = 6: 24 + 9 = <b class="res">33 minutes</b></p><p class="warn">The “3t + 9” mistake forgets the LAST leg (Stop 3 → Belapur). Counting tip: legs = number of stops + 1.</p></div>';
+ let k=0;const legs=$$('.leg',h);
+ $('#ct',h).onclick=()=>{if(k<4){legs[k].classList.add('lit');k++;$('#cx',h).textContent='Leg '+k+' of 4';}if(k===4){$('#tf',h).classList.remove('hide');$('#ct',h).disabled=true;}};
+ legs.forEach(l=>l.classList.add('lit')),0; /* show all in print: harmless on screen */
+ legs.forEach(l=>l.classList.remove('lit'));};
+VIS.duel=h=>{h.innerHTML='<div class="duel"><div class="duelbox"><b>Student A: 4p − 10</b><ol><li>4 × 15 = 60</li><li>60 − 10 = <b>50</b></li></ol></div><div class="duelbox hot"><b>Student B: 4(p − 10)</b><ol><li><mark>Bracket first:</mark> 15 − 10 = 5</li><li>4 × 5 = <b>20</b></li></ol></div></div><p class="midexpr">50 ≠ 20 → the two expressions are <b>never equal</b>.</p><p class="warn">On test day, B was opened as 4 × 15 − 10 = 50 — which made both sides look equal. The bracket-first habit decides this entire question. And (c) needed one phrase: <i>“four times a quantity that is ₹10 less than the pen’s cost.”</i></p>';};
+
+/* ---------- question data ---------- */
+const Q=[
+{n:1,sec:'A',got:1,max:1,st:'ok',title:'Meaning of a letter-number',asked:'In the expression 4n, the letter-number n is used to…',wrote:'Chose <b>(b)</b> — “a number that may vary, or is not yet known.”',right:'(b) — perfect. n is a container any number can sit in; 4n means 4 × whatever is inside.',seed:'This is the front door of the whole chapter — and Swastik walked through it correctly.',vis:'vary'},
+{n:2,sec:'A',got:1,max:1,st:'ok',title:'Hidden multiplication',asked:'In algebraic expressions the × is often omitted. 7m means…',wrote:'Chose <b>(c)</b> 7 × m ✔',right:'Correct — in algebra the × hides inside the hug: 7m = 7 × m.',seed:'Reading algebra’s silent language the right way.',vis:'hidemul'},
+{n:3,sec:'A',got:1,max:1,st:'ok',title:'Order of operations',asked:'The value of 23 − 10 × 2 is…',wrote:'Chose <b>(b)</b> 3 ✔',right:'Multiply first (10 × 2 = 20), then subtract: 3.',seed:'Multiply/divide before add/subtract — applied cleanly.',vis:'bod3'},
+{n:4,sec:'A',got:1,max:1,st:'ok',title:'Photocopier time',asked:'12 s warm-up, then 1 page every 5 s. Time for p pages from cold?',wrote:'Chose <b>(d)</b> 12 + 5 × p ✔',right:'Right — one warm-up (12) plus p repeated copies (5 × p).',seed:'The one-time part was separated from the repeating part — exactly how mathematicians think.',vis:'copy'},
+{n:5,sec:'A',got:1,max:1,st:'ok',title:'Spotting like terms',asked:'Which pair are like terms?',wrote:'Chose <b>(b)</b> 7x and −2x ✔',right:'Correct — both belong to the x-family.',seed:'Same letter = same family. Signs don’t break the bond.',vis:'like'},
+{n:6,sec:'A',got:0,max:1,st:'no',title:'Opening brackets (distributive property)',asked:'Which statement is true? 5(n − 2) = ? (a) 5n − 2 (b) 5n − 10 (c) 5n + 2 (d) n − 10',wrote:'Chose <b>(a)</b> 5n − 2 ✘',slip:'The 5 was multiplied only by n and forgot the 2. The number outside multiplies <b>everything</b> inside the bracket.',right:'5(n − 2) = <b>5n − 10</b> — option (b).',seed:'Picture the bracket as a rectangle’s width and 5 as its height — the picture makes the rule impossible to forget.',vis:'area',try:{q:'Now you: 4(m − 3) = ?',a:'4m − 12'}},
+{n:7,sec:'B',got:1,max:1,st:'ok',title:'Hexagon perimeter',asked:'Perimeter of a regular hexagon with side s?',wrote:'6 × s ✔ (equally fine as 6s)',right:'Six equal sides → 6 × s.',seed:'Shape-reading was perfect.',vis:'hex'},
+{n:8,sec:'B',got:1,max:1,st:'ok',title:'Coefficient with its sign',asked:'In 8p − 3q + 7, the coefficient of q is…',wrote:'<b>−3</b> ✔',right:'Correct, sign included — a subtle point many students miss.',seed:'A term never travels without its sign — and Swastik knows it.',vis:'coef'},
+{n:9,sec:'B',got:0,max:1,st:'no',title:'“Less than” word order',asked:'“13 less than 2 times a number k” written as an expression.',wrote:'13 − 2k ✘',slip:'The phrase starts FROM 2k and steps BACK 13 — so 2k must come first.',right:'<b>2k − 13</b>.',seed:'Test with a real number and the order decides itself: 13 less than 20 is 7 — and 7 = 20 − 13, never 13 − 20.',vis:'less9',try:{q:'Your turn: “7 less than 5x” = ?',a:'5x − 7'}},
+{n:10,sec:'B',got:0,max:1,st:'no',title:'Joining two pipes',asked:'A 20 m pipe joined to a k m pipe. Combined length?',wrote:'“20km” ✘',slip:'The + was accidentally squashed into a ×. “20 km” would mean 20 × k metres — a pipe twenty times as long as k!',right:'<b>(20 + k) metres</b>.',seed:'Joining = +. Repeating = ×. Different verbs, different symbols.',vis:'pipes'},
+{n:11,sec:'C',got:0.5,max:2,st:'half',title:'Substitution (half credit)',asked:'Ketaki uses 35c + 60j for c coconuts and j kg jaggery. Amount for 6 coconuts and 5 kg jaggery?',wrote:'Wrote 35c + 60j and noted “6 coco, 5 kg jaggery” — then stopped. <b>0.5 / 2.</b>',slip:'The price rule was right — but the numbers were never fed in, so no final answer appeared.',right:'35(6) + 60(5) = 210 + 300 = <b>₹510</b>.',seed:'An expression is a machine: feed the numbers in — with brackets — and finish with the unit.',vis:'sub'},
+{n:12,sec:'C',got:0.5,max:2,st:'half',title:'BODMAS with brackets',asked:'Find the value of 50 − 6 × (9 − 4) + 8',wrote:'Bracket opened early (6 × 9 = 54), the line drifted, and 8 was boxed. <b>0.5 / 2</b> for the correct start.',slip:'The bracket must be solved BEFORE multiplying. One early move bent every line after it.',right:'(9 − 4) = 5 → 50 − 6×5 + 8 = 50 − 30 + 8 = <b>28</b>.',seed:'Walk the four steps in order — the stepper shows how the same sum behaves when the rules are respected.',vis:'bodmas',try:{q:'Your turn: 40 − 3 × (8 − 5) + 2 = ?',a:'Bracket: 3 → 3 × 3 = 9 → 40 − 9 + 2 = 33'}},
+{n:13,sec:'C',got:1.5,max:2,st:'half',title:'Substitution shown in brackets',asked:'If a = −5, find the value of 12 − a. Show the substitution clearly.',wrote:'Reached <b>17</b> ✔ but wrote 12 − a → 12 + 5 without showing 12 − (−5). <b>1.5 / 2.</b>',slip:'Only presentation: the −5 must be substituted inside brackets so the double minus is visible.',right:'12 − (−5) = 12 + 5 = <b>17</b> ✔ — the answer itself was already correct!',seed:'Subtracting a negative = a debt being removed = you become richer.',vis:'debt'},
+{n:14,sec:'C',got:0.5,max:2,st:'half',title:'Combining like terms',asked:'Simplify: 5p − 3q + 8 − 2p + 7q − 11',wrote:'p-family grouped correctly (3p), but −3q took an extra minus and 7q lost its + — the whole q-family vanished; final box 3p − 4 − 3 ✘. <b>0.5 / 2.</b>',slip:'Signs got detached from their terms during regrouping.',right:'<b>3p + 4q − 3</b>.',seed:'Every term wears its sign like a name tag. Watch the chips keep their tags on.',vis:'family'},
+{n:15,sec:'C',got:1,max:2,st:'half',title:'Translating phrases',asked:'(a) 4 more than 3 times n (b) 9 less than a number m',wrote:'(a) 4 + 3n ✔ &nbsp;·&nbsp; (b) 9 − m ✘. <b>1 / 2.</b>',slip:'(b) reversed the order — the same “less than” trap as Q9.',right:'(b) <b>m − 9</b>.',seed:'Same fix as Q9: start from m, step back 9. Number-test with m = 12 → 3 = 12 − 9.',vis:'swap',try:{q:'Your turn: “6 less than t” = ?',a:'t − 6'}},
+{n:16,sec:'C',got:0,max:2,st:'no',title:'Matchstick pattern',asked:'(a) Expression for matchsticks in w squares (first = 4, each new shares a side). (b) Sticks for 12 squares?',wrote:'Drew squares for both parts — a good visual instinct — but no expression and no count. <b>0 / 2.</b>',slip:'The marks were for the RULE (the expression), not the picture. A drawing is step one; the rule is the answer.',right:'First square 4; each new one +3 → <b>3w + 1</b>; twelve squares → 3 × 12 + 1 = <b>37</b>.',seed:'Press + and watch the count climb by 3 — the rule builds itself in front of you.',vis:'sticks'},
+{n:17,sec:'D',got:2.5,max:3,st:'half',title:'Shop total (near-perfect)',asked:'Meera: n notebooks @ ₹12, p pens @ ₹5. (a) total expression (b) amount for n=4, p=6 (c) money left from ₹100.',wrote:'(b) 4×12 + 6×5 = ₹78 ✔ &nbsp;·&nbsp; (c) 100 − 78 = ₹22 ✔. Part (a) jumped straight to numbers. <b>2.5 / 3.</b>',slip:'Part (a) wanted the amount said in letter-language FIRST: ₹(12n + 5p) — that sentence is what the chapter teaches.',right:'(a) Total = ₹(12n + 5p), then substitute. (c) Gold style: 100 − (12n + 5p) first, numbers after.',seed:'The arithmetic engine is clearly working — only the algebraic sentence before it was skipped.',vis:'price'},
+{n:18,sec:'D',got:0,max:3,st:'no',title:'Adding & subtracting brackets',asked:'(a) Add: (5x − 3y + 8) + (2x + 7y − 15) (b) Subtract: (8m − 5n + 4) − (3m − 2n + 9)',wrote:'Both parts broke at sign handling; in (b) every sign of the second bracket stayed unchanged. <b>0 / 3.</b>',slip:'A minus before a bracket flips EVERY sign inside it. This is the single biggest idea to rebuild from this paper.',right:'(a) <b>7x + 4y − 7</b> &nbsp;·&nbsp; (b) <b>5m − 3n − 5</b>.',seed:'Press the flip button and watch the second bracket transform — after that it is simple family-joining.',vis:'flip',try:{q:'Your turn: (6a − 4b) − (2a − 5b) = ?',a:'6a − 4b − 2a + 5b = 4a + b'}},
+{n:19,sec:'D',got:1.5,max:3,st:'half',title:'True or false — with reasons',asked:'(a) If d = 6, then 3d = 36. (b) 3a + 2b was simplified to 5. Correct? Explain.',wrote:'(a) “No, 3d = 6 × 3 = 18 ≠ 36” — a complete proof ✔ <b>1.5 / 1.5</b>. (b) wrote only “No” → <b>0 / 1.5</b>. Total <b>1.5 / 3</b>.',slip:'In (b) the verdict came without the reason. Examiners pay for the sentence, not the “No”.',right:'“3a + 2b stays 3a + 2b because a and b are unlike terms.”',seed:'The 3 × 6 = 18 argument in (a) was genuine mathematical proof — Swastik’s star moment. Now every verdict gets its sentence.',vis:'apples'},
+{n:20,sec:'D',got:1.5,max:3,st:'half',title:'8x + 3y — story & structure',asked:'(a) Describe one real-life situation for 8x + 3y. (b) Can it be written as 11xy or 11(x + y)? Give a reason.',wrote:'(a) “I don’t know x…” — the story stayed untold. (b) Correct instinct that it cannot collapse — credited <b>1.5 / 1.5</b>. Total <b>1.5 / 3</b>.',slip:'Part (a) never needs you to KNOW x — it asks you to invent a story where x and y are counts of things.',right:'(a) “A notebook costs ₹8 and a pen ₹3; 8x + 3y is the cost of x notebooks and y pens.” (b) Test numbers — 14 vs 22 vs 33: all different.',seed:'Letter-numbers are characters waiting for a story — and Swastik is the author.',vis:'story'},
+{n:21,sec:'D',got:0,max:3,st:'no',title:'Calendar block',asked:'2×3 calendar block, bottom-middle cell = w (+1 right, +7 down). Write the other five cells.',wrote:'Drew the grids but left every cell empty. <b>0 / 3.</b>',slip:'The walking rules were given in the question — the cells only needed building outward from w.',right:'Top row: <b>w − 8, w − 7, w − 6</b> · Bottom row: <b>w − 1, w, w + 1</b>.',seed:'Click each mystery cell to reveal it — then rebuild the whole block from w on paper.',vis:'cal'},
+{n:22,sec:'D',got:0,max:3,st:'no',title:'Money notes & a labelling lesson',asked:'Kavya: x notes of ₹50, y notes of ₹10, z coins of ₹2. (a) total (b) amount for x=3,y=4,z=5 (c) expression after spending all ₹10 notes.',wrote:'All three parts struggled; the answer was also written under the heading “Q21”. <b>0 / 3.</b>',slip:'Two lessons: (1) build the expression first; (2) label questions exactly — checkers mark what the number says.',right:'(a) <b>50x + 10y + 2z</b> (b) 150 + 40 + 10 = <b>₹200</b> (c) the whole 10y term leaves → <b>50x + 2z</b>.',seed:'Watch the ₹10 stack vanish — part (c) asks for the new expression, not a number.',vis:'money'},
+{n:23,sec:'E',got:0,max:4,st:'no',title:'Raja’s juice stall',asked:'Sugarcane ₹20/glass (s glasses), lemon ₹15/glass (ℓ glasses), rent ₹40. (a) collection (b) profit (c) profit for s=12, ℓ=8 (d) is 20 + 15 × (s + ℓ) correct?',wrote:'Prices were merged, rent was never subtracted, and (d) approved the wrong formula. <b>0 / 4.</b>',slip:'Each juice keeps its own price × its own count; rent leaves once.',right:'(a) <b>20s + 15ℓ</b> (b) <b>20s + 15ℓ − 40</b> (c) <b>₹320</b> (d) <b>wrong</b> — test s = 1, ℓ = 0.',seed:'Four short steps — walk them in order below.',vis:'juice'},
+{n:24,sec:'E',got:0,max:3,st:'no',title:'Train journey (not attempted)',asked:'Alipur → 3 intermediate stops → Belapur; equal legs of t min; 3-min halts at the 3 stops. (a) total time (b) t = 6 (c) error in “3t + 9”?',wrote:'Left blank. <b>0 / 3.</b>',slip:'Blank lines are the costliest marks per minute — even starting the leg-count would have earned credit. Always attempt something.',right:'<b>4 running legs</b> → 4t + 3 × 3 = <b>4t + 9</b>; t = 6 → <b>33 minutes</b>; “3t + 9” forgot the last leg.',seed:'Press “Count the legs” and watch the fourth arrow appear — it is the one everyone forgets.',vis:'train',try:{q:'Your turn: a bus route with 2 intermediate stops — how many running legs?',a:'3 (legs = stops + 1)'}},
+{n:25,sec:'E',got:0,max:3,st:'no',title:'Two students, one phrase',asked:'“₹10 less than 4 times p”: A wrote 4p − 10, B wrote 4(p − 10). (a) equal for every p? Check p = 15. (b) which matches the phrase? (c) a phrase matching B.',wrote:'Set up both expressions, but opened 4(15 − 10) as 60 − 10 — both sides read 50, so they looked “equal”; the phrase in (c) was not written. <b>0 / 3.</b>',slip:'Inside 4(15 − 10) the BRACKET acts first: 15 − 10 = 5, then × 4 = 20. The bracket-first slip made two different expressions look identical.',right:'A: 4 × 15 − 10 = <b>50</b>. B: 4 × (15 − 10) = <b>20</b>. 50 ≠ 20 → never equal. B’s phrase: “four times a quantity that is ₹10 less than p.”',seed:'Run both machines side by side — watch where B’s bracket step comes.',vis:'duel'}
+];
+
+/* ---------- render ---------- */
+const SECS={A:'Section A · Multiple Choice — 5 / 6',B:'Section B · Fill in the Blanks — 2 / 4',C:'Section C · Short Answer — 4 / 12',D:'Section D · Application & Reasoning — 5.5 / 18',E:'Section E · Case-Based & HOTS — 0 / 10'};
+const art={ok:'✔',half:'◐',no:'✘'},cls={ok:'s-ok',half:'s-half',no:'s-no'},pcs={ok:'p-ok',half:'p-half',no:'p-no'};
+function card(d){
+ return '<article class="card '+cls[d.st]+'" id="q'+d.n+'" data-st="'+d.st+'" data-sec="'+d.sec+'">'
+ +'<div class="chead"><span class="qnum">Q'+d.n+'</span><span class="qtitle">'+d.title+'</span><span class="pill '+pcs[d.st]+'">'+art[d.st]+' '+d.got+' / '+d.max+'</span></div>'
+ +'<div class="cbody"><p class="asked"><b>Question:</b> '+d.asked+'</p><div class="qa">'
+ +'<div class="box b-wrote"><h4>Swastik’s page</h4><div>'+d.wrote+'</div></div>'
+ +(d.slip?'<div class="box b-slip"><h4>Where it slipped</h4><div>'+d.slip+'</div></div>':'')
+ +'<div class="box b-right"><h4>The right idea</h4><div>'+d.right+'</div></div></div>'
+ +'<button class="btn toggle noprint" onclick="this.nextElementSibling.classList.toggle(\'open\')">'+(d.st==='ok'?'🔒 Keep it sharp — the idea behind it':'🧠 Build the foundation (interactive)')+'</button>'
+ +'<section class="collapsible'+(d.st==='ok'?'':' open')+'"><p class="seed">'+d.seed+'</p><div class="visual" data-vis="'+d.vis+'"></div>'
+ +(d.try?'<div class="try"><b>Your turn:</b> '+d.try.q+' <button class="btn mini noprint" onclick="this.nextElementSibling.classList.add(\'show\')">Show answer</button> <span class="ans">'+d.try.a+'</span></div>':'')
+ +'</section></div></article>';
+}
+let last=null,html='';
+Q.forEach(d=>{if(d.sec!==last){html+='<h3 class="secdiv" data-sec="'+d.sec+'">'+SECS[d.sec]+'</h3>';last=d.sec;}html+=card(d);});
+ $('#qlist').innerHTML=html;
+Q.forEach(d=>{const host=$('#q'+d.n+' .visual');if(d.vis&&VIS[d.vis])VIS[d.vis](host);});
+ $('#toc').innerHTML=Q.map(d=>'<a class="t-'+d.st+'" href="#q'+d.n+'" title="'+d.title+'">Q'+d.n+'</a>').join('');
+
+/* filters */
+ $$('.chip-f').forEach(c=>c.onclick=()=>{
+ $$('.chip-f').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+ const f=c.dataset.f;
+ $$('.card').forEach(cd=>{cd.style.display=(f==='all'||cd.dataset.st===f||cd.dataset.sec===f)?'':'none';});
+ $$('.secdiv').forEach(s=>{s.style.display=(f==='all'||f===s.dataset.sec)?'':'none';});
+});
+
+/* print: expand everything */
+let mem=null;
+addEventListener('beforeprint',()=>{mem=[];
+ $$('.collapsible').forEach(c=>{mem.push([c,c.classList.contains('open')]);c.classList.add('open');});
+ $$('.stm').forEach(m=>{mem.push([m,m.innerHTML]);const st=m._states||[];
+  m.innerHTML='<ol class="printsteps">'+st.map(s=>'<li>'+s.x+' — '+s.n+'</li>').join('')+'</ol>';});
+ $$('.leg').forEach(l=>l.classList.add('lit'));});
+addEventListener('afterprint',()=>{if(mem){mem.forEach(p=>{typeof p[1]==='boolean'?p[0].classList.toggle('open',p[1]):p[0].innerHTML=p[1];});mem=null;}});
+</script>
+</body>
+</html>
